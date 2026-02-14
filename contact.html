@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendCart - Contact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">TrendCart</div>
+    <nav>
+        <a class="nav-links" href="index.html">Home</a>
+        <a class="nav-links" href="product.html">Products</a>
+        <a class="nav-links" href="contact.html">Contact</a>
+        <span class="nav-links" onclick="window.location.href='cart.html'">
+            Cart: <span id="cart-count">0</span>
+        </span>
+    </nav>
+</header>
+
+<section class="container" style="flex-direction:column; align-items:center; gap:15px; padding:50px;">
+    <h2>Contact Us</h2>
+    <p>Email: trendcart@onlineshop.com</p>
+    <p>Phone: +91 8256474856</p>
+    <form style="display:flex; flex-direction:column; gap:10px; width:300px;">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="4" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer style="text-align:center; padding:20px; background:#000; color:white;">
+    © 2026 TrendCart. All Rights Reserved.
+</footer>
+
+<script>
+// Show cart count
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cart-count").innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <body>
+        
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendCart - Online Shopping</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="product.html">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+    position:sticky;
+    top:0;
+    background:#111;
+    color:white;
+    padding:15px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#ff6b00;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:16px;
+}
+
+nav a:hover{
+    color:#ff6b00;
+}
+
+.cart{
+    background:#ff6b00;
+    padding:6px 12px;
+    border-radius:20px;
+}
+
+/* HERO */
+.hero{
+    height:85vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+.hero-button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    background:#ff6b00;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    text-decoration: none;
+}
+.hero-button:hover{
+    background:#e65c00;
+}
+
+/* SECTION */
+.section{
+    padding:70px 60px;
+    text-align:center;
+}
+
+.section h2{
+    font-size:30px;
+    margin-bottom:40px;
+}
+
+/* PRODUCTS */
+.products{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:260px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.card h3{
+    margin:15px 0 5px;
+}
+
+.card p{
+    color:#777;
+    font-size:14px;
+}
+
+.price{
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.card button{
+    padding:8px 15px;
+    background:#111;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.card button:hover{
+    background:#ff6b00;
+}
+
+/* FOOTER */
+footer{
+    background:#000;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TrendCart</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="contact.html">Contact</a>
+        <a href="About Us"></a>
+        <span class="cart">Cart: <span id="cart-count">0</span></span>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome to TrendCart</h1>
+    <p>Discover the latest trends at unbeatable prices</p>
+    <a href="product.html" class="hero-button">Shop Now</a>
+</section>
+
+
+<footer>
+    <p>© 2026 TrendCart. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Update cart count
+function updateCartCount() {
+    let count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cart-count").innerText = count;
+}
+updateCartCount();
+
+// Add product to cart
+function addToCart(button) {
+    let card = button.closest('.card');
+    let name = card.querySelector('h3').innerText;
+    let price = parseFloat(card.querySelector('.price').innerText.replace('$',''));
+
+    let existing = cart.find(item => item.name === name);
+    if(existing) {
+        existing.qty++;
+    } else {
+        cart.push({name:name, price:price, qty:1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+}
+</script>
+</section>
+<br><br><br><br><br><br><br>
+<footer class="footer">
+    <div class="footer-container">
+    </div>
+    <h3>About Use</h3>
+    <p>Me provide best quality products at affordable prices.</p>
+</div>
+<p class="copyright">&#169 2026 online store.All rights reserved</p>
+</div>
+<h3>contact</h3>
+<p>Emaile:trendcart@onlineshop.com</p>
+<p>phone:+91 8256474856</p>
+</div>
+</div>
+</footer>
+
+
+</body>
+</html>
+

@@ -1,0 +1,44 @@
+<html>
+    <body>
+    <form style="background-color:rgb(240, 222, 162);padding: 20px; width: 350px;background-color: rgb(219, 190, 111); border-radius:10px;margin:auto ;font-family: Arial,Arial, Helvetica, sans-serif;">
+    
+    <h1 style="font-weight:bold; text-align: center;"> <b>Registration Form</b></h1> <br><br>
+    <label for="name">Name:</label><br>
+    <input required type="text" id="name" name="name" placeholder="enter your name"><br>
+
+    <label for="Rollno">Rollno:</label><br>
+    <input required type="Rollno" name="Rollno" id="Rollno" placeholder="enter your rollno"><br>
+
+    <label for="email">Email:</label><br>
+    <input required type="email" name="email" id="email" placeholder="enter your email"><br>
+
+    <label for="Contact">Contact:</label><br>
+    <input required type="tel" name="contact" id="contact" placeholder="enter your number"><br>
+
+    <label for="DOB">DOB:</label><br>
+    <input required type="date" name="DOB" id="DOB"><br><br>
+
+    <label for="Address">Address:</label><br>
+    <textarea name="address" id="address" cols="30" rows="4" placeholder="enter your address"></textarea><br>
+
+    <label for="Gender">Gender:</label><br>
+    <input required type="radio" name="gender" id="male" value="male">
+    <label for="male">male</label><br>
+    <input required type="radio" name="gender" id="female" value="female">
+    <label for="female">female</label><br><br>
+
+    <label for="skills">choose one for learn:</label><br>
+    <select name="siklls" id="skills">
+    <option value="HTML">HTML</option>
+    <option value="CSS">CSS</option>
+    <option value="JS">JS</option><br><br>
+    </select><br>
+
+    <label for="terms">i agree to the terms and conditions:</label>
+    <input required type="checkbox" name="terms" id="terms"><br><br>
+    
+    <input required type="Submit" style="background-color: darkgreen;" onclick="alert('from submitted')" value="Submit" style="background-color: aquamarine;">
+ </form>
+ <a href="index.html">previous page</a>
+ </body>
+ </html>

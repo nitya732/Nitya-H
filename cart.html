@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <body>
+        
+        <header class="navbar">
+            <div class="logo">TrendCart</div>
+            <nav>
+                <a class="nav-links" href="index.html">Home</a>
+                <a class="nav-links" href="product.html">Products</a>
+                <a class="nav-links" href="contact.html">Contact</a>
+                <span class="nav-links" onclick="window.location.href='cart.html'">
+                    Cart: <span id="cart-count">0</span>
+                </span>
+            </nav>
+            <link rel="stylesheet" href="style.css">
+        </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendCart - Your Cart</title>
+<link rel="stylesheet" href="product.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">TrendCart</div>
+    <div class="cart">Cart: <span id="cart-count">0</span></div>
+</header>
+
+<section class="section">
+    <h2>Your Cart</h2>
+    <div class="products" id="cart-items"></div>
+    <h3 id="total-price" style="margin-top:30px; color:#ff6b00;"></h3>
+</section>
+
+<footer>
+    <p>© 2026 TrendCart. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Update cart count
+function updateCartCount() {
+    let count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cart-count").innerText = count;
+}
+updateCartCount();
+
+// Display cart items
+function displayCart() {
+    let container = document.getElementById("cart-items");
+    container.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.qty;
+
+        let card = document.createElement("div");
+        card.classList.add("card");
+        card.innerHTML = `
+            <h3>${item.name}</h3>
+            <p>Price: $${item.price} | Qty: ${item.qty}</p>
+            <button onclick="removeItem(${index})">Remove</button>
+        `;
+        container.appendChild(card);
+    });
+
+    document.getElementById("total-price").innerText = "Total: $" + total.toFixed(2);
+}
+displayCart();
+
+// Remove item
+function removeItem(index) {
+    cart.splice(index,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    displayCart();
+    <script>
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Update cart count
+function updateCartCount() {
+    let count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cart-count").innerText = count;
+}
+updateCartCount();
+
+// Add product to cart
+function addToCart(button) {
+    // Fix: Use your correct class
+    let card = button.closest('.product-card'); 
+    let name = card.querySelector('h3').innerText;
+    let price = parseFloat(card.querySelector('.price').innerText.replace('$',''));
+
+    let existing = cart.find(item => item.name === name);
+    if(existing) {
+        existing.qty++;
+    } else {
+        cart.push({name:name, price:price, qty:1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+}
+</script>
+}
+</script>
+<header class="navbar">
+    <div class="logo">TrendCart</div>
+    <nav>
+        <a class="nav-links" href="index.html">Home</a>
+        <a class="nav-links" href="product.html">Products</a>
+        <a class="nav-links" href="contact.html">Contact</a>
+        <span class="nav-links" onclick="window.location.href='cart.html'">
+            Cart: <span id="cart-count">0</span>
+        </span>
+    </nav>
+</header>
+<div class="product-container" id="cart-items"></div>
+<h3 id="total-price"></h3>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+updateCartCount();
+
+function updateCartCount() {
+    let count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cart-count").innerText = count;
+}
+
+// Display cart
+function displayCart() {
+    let container = document.getElementById("cart-items");
+    container.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.qty;
+        let card = document.createElement("div");
+        card.classList.add("product-card");
+        card.innerHTML = `
+            <h3>${item.name}</h3>
+            <p>Price: $${item.price} | Qty: ${item.qty}</p>
+            <button onclick="removeItem(${index})">Remove</button>
+        `;
+        container.appendChild(card);
+    });
+
+    document.getElementById("total-price").innerText = "Total: $" + total.toFixed(2);
+}
+displayCart();
+
+function removeItem(index) {
+    cart.splice(index,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    displayCart();
+}
+</script>
+</body>
+</html>

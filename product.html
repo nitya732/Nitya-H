@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendCart - Products</title>
+<link rel="stylesheet" href="sytle.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#f4f6f9;}
+header{background:#111;color:white;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;}
+header .logo{font-size:24px;color:#ff6b00;font-weight:bold;}
+.cart{background:#ff6b00;padding:6px 12px;border-radius:20px;}
+.product-container{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:40px;}
+.product-card{background:white;width:260px;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:0.3s;}
+.product-card:hover{transform:translateY(-5px);}
+.product-card img{width:100%;height:200px;object-fit:cover;border-radius:8px;}
+.product-card h3{margin:10px 0;}
+.product-card .price{font-weight:bold;margin:10px 0;color:crimson;}
+.product-card button{padding:8px 12px;width:100%;border:none;background:#111;color:white;border-radius:5px;cursor:pointer;}
+.product-card button:hover{background:#ff6b00;}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">TrendCart</div>
+    <div class="cart">Cart: <span id="cart-count">0</span></div>
+</header>
+
+<section class="product-container">
+    <!-- Product 1 -->
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" alt="Smartphone">
+        <h3>Smartphone</h3>
+        <div class="rating">⭐⭐⭐⭐</div>
+        <p class="price">$699</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Camera">
+        <h3>Camera</h3>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <p class="price">$499</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Sneakers">
+        <h3>Sneakers</h3>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <p class="price">$129</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Smart Watch">
+        <h3>Smart Watch</h3>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <p class="price">$149</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div>
+    
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" alt="Laptop">
+        <h3>Laptop</h3>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <p class="price">$999</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYwPAgDkqRZgW651bZaA7TLYXm0c6yR3gZZQ&s" alt="Laptop">
+        <h3>Men Dress</h3>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <p class="price">$999</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQidy73dzdRKNmRQ1wmrD3Zdot-0GwiBdTEog&s" alt="Laptop">
+        <h3>Women Dress</h3>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <p class="price">$999</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxypJ9Wc02uGY97BQ1YTV2j319AmT4AtK0TQ&s" alt="">
+        <h3>Headphone</h3>
+        <div class="rating">⭐⭐⭐⭐</div>
+        <p class="price">$999</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div>
+     
+    <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0c840h67uL6mQCIs1luZwqynGKe2bnMFjtA&s width=150" alt="">
+        <h3>jewellery</h3>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <p class="price">$999</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMflpPr1xbkmmQYJGO7CGktWX2G1ylYlXdLA&s" alt="">
+        <h3>makeup Kit</h3>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <p class="price">$999</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div> 
+      
+    <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqmSPhQcu1VQpx83_M7KCJt1Z07o6fTh4j3Q&s" alt="">
+        <h3>gogal</h3>
+        <div class="rating">⭐⭐⭐⭐</div>
+        <p class="price">$999</p>
+        <button onclick="addToCartAndGo(this)">Add to Cart</button>
+    </div> 
+    
+                          
+</section>
+
+<script>
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Update cart count in header
+function updateCartCount() {
+    let count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cart-count").innerText = count;
+}
+updateCartCount();
+
+// Add to cart
+function addToCart(button){
+    let card = button.closest('.product-card');
+    let name = card.querySelector('h3').innerText;
+    let price = parseFloat(card.querySelector('.price').innerText.replace('$',''));
+
+    let existing = cart.find(item => item.name === name);
+    if(existing){
+        existing.qty++;
+    } else {
+        cart.push({name:name, price:price, qty:1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+}
+
+// Add to cart and go to cart page
+function addToCartAndGo(button){
+    addToCart(button);
+    window.location.href = "cart.html"; // Redirect to cart page
+}
+</script>
+
+</body>
+</html>

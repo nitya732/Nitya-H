@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <Meta charset="UTF-8">
+        <meta name="viewport" content="width= device=width,initial-scale=1.0">
+        <title>document</title>
+    </head>
+    <body>
+        <h1>WELCOME TO JAVASCRIPT</h1>
+        <button type="button"onclick="document.getElementById('datetime').innerHTML=Date()">click to me display date and time</button>
+        <p id="datetime"></p>
+
+
+
+         <button onclick="change()">click me to change color</button>
+        <button onclick="reset()">reset color</button>
+        <button onclick="alter('hello')">click me</button>
+        <button onclick="changerandom"> change random colour</button>
+        <script>
+            function change(){
+                document.body.style.backgroundColor="red";
+            }
+            functionreset(){
+                document.body.style.backgroundColor="white";
+            }
+            function changerandom(){
+                constcolor =["red,","blue","green","yellow","orange","pink","purple"]
+                let randomcolor =color[math.floor(math.random()*color.length)];
+                document.body.style.backgroundcolor=randomcolor;
+            }
+        </script>
+        <div class="container">
+        <script type="module">
+        import{Fireworks} <form action="">
+        let container = document.queryselector(',conatainer')
+        let options ={
+            gravity:1.4,
+            opacity:0.4,
+            autoresize:true,
+            acceleretion:1.00,
+        };
+        let Fireworks = new Fireworks(container,option);
+        fireworks.start();
+        </script>
+
+        
+    </body>
